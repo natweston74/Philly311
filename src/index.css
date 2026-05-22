@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ─── Neon Noir Design Tokens ──────────────────────────────────────────── */
+:root {
+  --neon-cyan:     #00f5ff;
+  --neon-magenta:  #ff2d78;
+  --neon-amber:    #ff9800;
+  --neon-yellow:   #ffd600;
+  --neon-green:    #69ff47;
+  --neon-purple:   #b388ff;
+  --neon-orange:   #ff6b35;
+
+  --bg-deep:       #060912;
+  --bg-panel:      rgba(8, 14, 28, 0.82);
+  --bg-card:       rgba(15, 25, 50, 0.75);
+  --glass-border:  rgba(0, 245, 255, 0.18);
+  --glass-border-hover: rgba(0, 245, 255, 0.45);
+
+  --text-primary:  #e8f4ff;
+  --text-secondary: #7a9bb5;
+  --text-muted:    #3d5a72;
+
+  --glow-cyan:     0 0 12px rgba(0, 245, 255, 0.6), 0 0 24px rgba(0, 245, 255, 0.2);
+  --glow-magenta:  0 0 12px rgba(255, 45, 120, 0.6), 0 0 24px rgba(255, 45, 120, 0.2);
+  --glow-sm:       0 0 8px rgba(0, 245, 255, 0.4);
+
+  --radius-sm:     6px;
+  --radius-md:     10px;
+  --radius-lg:     16px;
+
+  --transition:    all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  --sidebar-width: 320px;
+  --panel-width:   360px;
+}
+
+/* ─── Reset ────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--bg-deep);
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--neon-cyan); }
+
+/* ─── Glassmorphism Utilities ────────────────────────────────────────────  */
+.glass {
+  background: var(--bg-panel);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+.glass-card:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glow-sm);
+}
+
+/* ─── Neon Badge ─────────────────────────────────────────────────────────  */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge-open   { color: var(--neon-green);   background: rgba(105,255,71,0.12);  border: 1px solid rgba(105,255,71,0.3); }
+.badge-closed { color: var(--text-secondary); background: rgba(61,90,114,0.2);  border: 1px solid rgba(61,90,114,0.4); }
+
+/* ─── Neon Button ────────────────────────────────────────────────────────  */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 0.02em;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--neon-cyan), #0089ff);
+  color: var(--bg-deep);
+  box-shadow: 0 0 16px rgba(0,245,255,0.3);
+}
+.btn-primary:hover { box-shadow: var(--glow-cyan); transform: translateY(-1px); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--glass-border);
+}
+.btn-ghost:hover {
+  color: var(--neon-cyan);
+  border-color: var(--neon-cyan);
+  box-shadow: var(--glow-sm);
+}
+
+.btn-icon {
+  padding: 7px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex; align-items: center; justify-content: center;
+}
+.btn-icon:hover { color: var(--neon-cyan); border-color: var(--neon-cyan); box-shadow: var(--glow-sm); }
+.btn-icon.active { color: var(--neon-cyan); border-color: var(--neon-cyan); background: rgba(0,245,255,0.08); }
+
+/* ─── Typography ────────────────────────────────────────────────────────── */
+.mono { font-family: 'JetBrains Mono', monospace; }
+.text-xs  { font-size: 11px; }
+.text-sm  { font-size: 13px; }
+.text-md  { font-size: 15px; }
+.text-lg  { font-size: 18px; }
+.text-xl  { font-size: 22px; }
+.text-muted    { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }
+.text-cyan  { color: var(--neon-cyan); }
+.text-magenta { color: var(--neon-magenta); }
+
+/* ─── Neon Divider ───────────────────────────────────────────────────────  */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+  margin: 12px 0;
+}
+
+/* ─── Loading Pulse ─────────────────────────────────────────────────────── */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; box-shadow: 0 0 6px var(--neon-cyan); }
+  50% { opacity: 1; box-shadow: 0 0 18px var(--neon-cyan); }
+}
+.pulse { animation: pulse-glow 1.8s ease-in-out infinite; }
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+@keyframes slide-in-left {
+  from { transform: translateX(-100%); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-right { animation: slide-in-right 0.28s cubic-bezier(0.4,0,0.2,1) both; }
+.animate-slide-left  { animation: slide-in-left  0.28s cubic-bezier(0.4,0,0.2,1) both; }
+.animate-fade-in     { animation: fade-in 0.22s ease both; }
+
+/* ─── Viz Mode Toggle ───────────────────────────────────────────────────── */
+.viz-toggle {
+  display: flex;
+  gap: 4px;
+  background: rgba(0,0,0,0.3);
+  border-radius: var(--radius-sm);
+  padding: 3px;
+  border: 1px solid var(--glass-border);
+}
+.viz-toggle button {
+  flex: 1;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  background: transparent;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+.viz-toggle button.active {
+  background: linear-gradient(135deg, var(--neon-cyan), #0089ff);
+  color: var(--bg-deep);
+  box-shadow: 0 0 10px rgba(0,245,255,0.4);
+}
+
+/* ─── Select & Input Resets ─────────────────────────────────────────────── */
+select, input[type="date"], input[type="text"] {
+  background: rgba(0,0,0,0.35);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  padding: 6px 10px;
+  outline: none;
+  transition: var(--transition);
+  width: 100%;
+}
+select:focus, input:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 0 2px rgba(0,245,255,0.12);
+}
+select option { background: #0d1b2e; }
+
+/* ─── Cesium container tweaks ───────────────────────────────────────────── */
+.cesium-widget-credits { display: none !important; }

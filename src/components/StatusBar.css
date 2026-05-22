@@ -1,0 +1,66 @@
+/* ─── StatusBar ──────────────────────────────────────────────────────────── */
+.status-bar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  border-radius: 99px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.status-dot.ok       { background: var(--neon-green); box-shadow: 0 0 6px var(--neon-green); }
+.status-dot.fetching { background: var(--neon-cyan);  box-shadow: 0 0 6px var(--neon-cyan);  }
+.status-dot.error    { background: var(--neon-magenta); box-shadow: 0 0 6px var(--neon-magenta); }
+
+.status-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--glass-border);
+}
+
+.status-stat {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.status-value {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.limit-warning {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(15, 20, 30, 0.9);
+  border: 1px solid var(--neon-amber);
+  box-shadow: 0 0 12px rgba(255, 152, 0, 0.2);
+  pointer-events: none;
+}

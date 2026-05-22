@@ -1,0 +1,84 @@
+/* ─── FilterBar ──────────────────────────────────────────────────────────── */
+.filterbar {
+  position: fixed;
+  bottom: 24px;
+  left: calc(var(--sidebar-width) + 24px);
+  z-index: 100;
+  border-radius: var(--radius-lg);
+  padding: 14px 20px;
+  max-width: calc(100vw - var(--sidebar-width) - 48px);
+  overflow-x: auto;
+}
+
+.filterbar-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* ─── Filter Group ───────────────────────────────────────────────────────── */
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 90px;
+}
+.filter-group.filter-categories {
+  flex: 1;
+  min-width: 200px;
+}
+.filter-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ─── Category Chips ─────────────────────────────────────────────────────── */
+.category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.chip {
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1px solid var(--glass-border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+.chip:hover {
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+}
+.chip-active {
+  background: rgba(0, 245, 255, 0.12);
+  border-color: var(--neon-cyan);
+  color: var(--neon-cyan);
+  box-shadow: 0 0 8px rgba(0,245,255,0.2);
+}
+
+/* ─── Clear button ───────────────────────────────────────────────────────── */
+.filter-clear-btn {
+  background: none;
+  border: none;
+  color: var(--neon-magenta);
+  font-size: 10px;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  transition: var(--transition);
+  text-decoration: underline;
+}
+.filter-clear-btn:hover { opacity: 0.7; }
